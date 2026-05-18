@@ -1,0 +1,3 @@
+logcsv "storage" "sd_card" "After Xena download, 24 GB free on SD card"
+ logcsv "media" "xena_download_progress" "compeleted of 4 days of 134 videos 28.6GB"
+

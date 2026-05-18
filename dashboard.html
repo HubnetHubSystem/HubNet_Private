@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Dashboard</title>
+    <style>
+        body { background: #0a0a0a; color: #f0f0f0; font-family: Roboto, sans-serif; font-size: 28px; margin: 20px; }
+        button { background: #4caf50; border: none; border-radius: 12px; color: white; font-size: 32px; padding: 16px 32px; margin: 16px 8px; cursor: pointer; min-height: 80px; }
+        button:focus { outline: 4px solid #ffaa00; transform: scale(1.02); }
+        .ping-box { background: #1e1e1e; border-radius: 24px; padding: 24px; margin: 20px 0; }
+        h1, h2, h3 { font-weight: normal; margin-top: 0; }
+        .status { font-family: monospace; font-size: 24px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Wired Network Status</h1>
+    <div class="ping-box">
+        <h3>Ping to Gateway (192.168.1.1)</h3>
+        <p id="pingResult">Click refresh</p>
+        <button onclick="fetchPing()">Refresh</button>
+    </div>
+    <div class="ping-box">
+        <h3>HTTP Proxy (port 8086)</h3>
+        <p>Status: <span id="proxyStatus">unknown</span></p>
+        <button onclick="toggleProxy('start')">Start Proxy</button>
+        <button onclick="toggleProxy('stop')">Stop Proxy</button>
+    </div>
+    <script>
+        async function fetchPing() {
+            const response = await fetch('/cgi-bin/net_api.sh');
+            const text = await response.text();
+            document.getElementById('pingResult').innerText = text;
+        }
+        async function toggleProxy(action) {
+            const res = await fetch(`/cgi-bin/proxy_control.sh?action=${action}`);
+            const txt = await res.text();
+            document.getElementById('proxyStatus').innerText = txt;
+        }
+        window.onload = function() {
+            fetchPing();
+            toggleProxy('status');
+        };
+    </script>
+</body>
+</html>
